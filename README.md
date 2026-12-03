@@ -16,7 +16,7 @@ once it's running.
 ```console
 $ whoami
 nk · devops engineer · computer engineering scholar
-based in Nepal · Python, Docker, GitHub Actions, PostgreSQL
+based in Earth · Python, Docker, GitHub Actions, PostgreSQL
 ```
 
 ## What I'm building
@@ -51,10 +51,35 @@ One story, one project: **build it, ship it, secure it, watch it.**
 
 ## Stack
 
-**Using:** Python · FastAPI · Django · PostgreSQL · Docker · Docker Compose ·
-GitHub Actions · GHCR · Render · Git · Linux · PowerShell
+**Using**
 
-**Learning:** AWS · Prometheus · Grafana · Terraform · Kubernetes
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![GHCR](https://img.shields.io/badge/GHCR-181717?style=flat-square&logo=github&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square)
+
+**Security**
+
+![Gitleaks](https://img.shields.io/badge/Gitleaks-1F6FEB?style=flat-square)
+![Dependabot](https://img.shields.io/badge/Dependabot-025E8C?style=flat-square&logo=dependabot&logoColor=white)
+![npm audit](https://img.shields.io/badge/npm_audit-CB3837?style=flat-square&logo=npm&logoColor=white)
+![OAuth 2.0](https://img.shields.io/badge/OAuth_2.0-058a5e?style=flat-square)
+
+**Learning**
+
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 
 ## How I operate
 
