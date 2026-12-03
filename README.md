@@ -38,6 +38,9 @@ that doubles as my DevOps portfolio. Live API:
   updates
 - Every major choice written up in a decision record
 
+**[postmortems](https://github.com/exosphere8/postmortems)**: short debugging
+write-ups from building KhanalChess, keeping the wrong turns as well as the fix.
+
 ## Where I'm heading
 
 One story, one project: **build it, ship it, secure it, watch it.**
