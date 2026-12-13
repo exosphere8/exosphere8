@@ -16,22 +16,33 @@ once it's running.
 ```console
 $ whoami
 nk · devops engineer · computer engineering scholar
-based in Earth · Python, Docker, GitHub Actions, PostgreSQL
+based in Earth · Python, Docker, GitHub Actions, AWS, Terraform
 ```
 
 ## What I'm building
 
 **[KhanalChess](https://github.com/exosphere8/KhanalChess)**: a chess web app
-that doubles as my DevOps portfolio. Live API:
-[khanalchess-api.onrender.com](https://khanalchess-api.onrender.com/health)
+that doubles as my DevOps portfolio. Play it at
+[khanalchess.com](https://khanalchess.com).
 
-- A 6-job GitHub Actions pipeline: tests, a Docker image on GHCR tagged by
-  commit, an automatic deploy to Render, then a `/health` smoke test
-- `main` protected by a ruleset: pull requests only, squash merges, no force
-  pushes, required checks including Gitleaks secret scanning
-- The server re-validates every move and never trusts the client
+- Runs on AWS in Sydney, built with Terraform: a VPC, RDS PostgreSQL 17, an
+  ARM EC2 server with no SSH, IAM, and secrets in SSM Parameter Store, with
+  the Terraform state in S3
+- Caddy with automatic HTTPS serves the React frontend and the API on one
+  domain
+- A GitHub Actions pipeline on every pull request: tests against a real
+  PostgreSQL, lint, Terraform checks, Docker builds with a `/health` smoke
+  test, a frontend build with `npm audit`, and Gitleaks secret scanning
+- On every merge: amd64 and arm64 images on GHCR tagged by commit, a deploy
+  through AWS SSM with GitHub OIDC (no stored AWS keys), then a smoke test
+  that checks the live server runs that exact commit, plus a one-click
+  rollback workflow
+- `main` protected by a ruleset managed with Terraform: pull requests only,
+  squash merges, no force pushes, all checks required
+- The server re-validates every move and never trusts the client, and
+  signed-in players can take on KhanalBot, a chess bot of my own
 - My own SQL migration runner, tested against a real PostgreSQL service in CI;
-  47 automated tests
+  128 automated tests
 - Google sign-in (OAuth 2.0) with hashed session tokens and Secure, HttpOnly
   cookies; client secret rotated without downtime
 - A blocking `npm audit` on production dependencies, and Dependabot for
@@ -46,11 +57,11 @@ write-ups from building KhanalChess, keeping the wrong turns as well as the fix.
 One story, one project: **build it, ship it, secure it, watch it.**
 
 - **Build and ship (done):** CI/CD, containers, automated deploys
-- **Run it in the cloud (now):** moving KhanalChess to AWS (EC2, S3, IAM)
-- **Watch it:** Prometheus and Grafana, plus an automatic rollback step
+- **Run it in the cloud (done):** KhanalChess on AWS, built with Terraform
+- **Watch it (now):** Prometheus and Grafana, plus an automatic rollback step
 - **Secure it:** image and code scanning in the pipeline, and security
   monitoring of the server
-- **Scale it:** Terraform, Kubernetes, Nginx, Ansible
+- **Scale it:** Kubernetes, Nginx, Ansible
 
 ## Stack
 
@@ -64,7 +75,11 @@ One story, one project: **build it, ship it, secure it, watch it.**
 ![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![GHCR](https://img.shields.io/badge/GHCR-181717?style=flat-square&logo=github&logoColor=white)
-![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+![Caddy](https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square)
@@ -78,10 +93,8 @@ One story, one project: **build it, ship it, secure it, watch it.**
 
 **Learning**
 
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 
 ## How I operate
@@ -93,7 +106,8 @@ One story, one project: **build it, ship it, secure it, watch it.**
 - **Ship it reproducibly.** Containers tagged by commit, and documentation
   someone else can follow.
 - **Make failure visible.** A health endpoint and a smoke test after every
-  deploy, so problems show up as signals instead of surprises.
+  deploy that checks the live commit, so problems show up as signals
+  instead of surprises.
 - **Secrets never touch git.** Configuration comes from the environment,
   Gitleaks scans every push, and anything that leaks gets rotated.
 - **Write down the why.** Each major choice gets a decision record.
